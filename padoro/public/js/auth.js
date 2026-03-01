@@ -1,5 +1,74 @@
 // ===== AUTHENTICATION =====
 
+// ===== AUTO-CREATE DEFAULT ACCOUNT =====
+(function createDefaultAccount() {
+    // Chỉ chạy khi Storage đã sẵn sàng
+    if (typeof Storage === 'undefined' || !Storage.findUser) return;
+
+    // Kiểm tra xem tài khoản mặc định đã tồn tại chưa
+    const existingUser = Storage.findUser('demo');
+    if (!existingUser) {
+        function getDateString(daysOffset) {
+            const date = new Date();
+            date.setDate(date.getDate() + daysOffset);
+            return date.toISOString().split('T')[0];
+        }
+
+        const demoUser = {
+            id: Date.now().toString(),
+            username: 'demo',
+            email: 'demo@padoro.com',
+            password: 'demo123',
+            createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+            exp: 500,
+            streak: 5,
+            lastActive: new Date().toISOString(),
+            settings: {
+                focusTime: 25,
+                shortBreak: 5,
+                longBreak: 15,
+                apiKey: ''
+            },
+            stats: {
+                totalSessions: 15,
+                totalMinutes: 375
+            },
+            pets: ['🐱', '🐶', '🐰'],
+            activePet: '🐶',
+            schedules: [
+                {
+                    id: '1',
+                    name: 'Lịch học tuần này',
+                    createdAt: new Date().toISOString(),
+                    data: {
+                        monday: ['8:00-10:00 Toán - Đại số', '10:15-12:00 Lý - Cơ học', '14:00-16:00 Hóa - Hữu cơ'],
+                        tuesday: ['8:00-10:00 Văn - Nghị luận', '10:15-12:00 Anh - Grammar', '14:00-16:00 Sử - Lịch sử Việt Nam'],
+                        wednesday: ['8:00-10:00 Toán - Hình học', '10:15-12:00 Lý - Điện học', '14:00-16:00 Hóa - Vô cơ'],
+                        thursday: ['8:00-10:00 Văn - Văn học', '10:15-12:00 Anh - Reading', '14:00-16:00 Địa - Địa lý tự nhiên'],
+                        friday: ['8:00-10:00 Toán - Ôn tập', '10:15-12:00 Lý - Ôn tập', '14:00-16:00 Hóa - Ôn tập'],
+                        saturday: ['9:00-11:00 Ôn tập tổng hợp', '14:00-16:00 Làm bài tập'],
+                        sunday: ['Nghỉ ngơi - Đọc sách'],
+                        advice: 'Hãy giữ nhịp độ học đều đặn, nghỉ ngơi đầy đủ để não bộ hấp thụ kiến thức tốt nhất!'
+                    }
+                }
+            ],
+            history: [
+                { date: getDateString(-5), minutes: 75, exp: 15 },
+                { date: getDateString(-4), minutes: 100, exp: 20 },
+                { date: getDateString(-3), minutes: 50, exp: 10 },
+                { date: getDateString(-2), minutes: 80, exp: 16 },
+                { date: getDateString(-1), minutes: 70, exp: 14 }
+            ],
+            feedbacks: []
+        };
+
+        const users = Storage.getUsers();
+        users.push(demoUser);
+        Storage.saveUsers(users);
+        console.log('✅ Tài khoản mặc định đã được tạo: demo / demo123');
+    }
+})();
+
 // Login Form
 const loginForm = document.getElementById('loginForm');
 if (loginForm) {

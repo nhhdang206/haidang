@@ -15,6 +15,48 @@
 </head>
 
 <body class="app-body">
+    <!-- Welcome Screen Overlay -->
+    <div id="welcomeOverlay" class="welcome-overlay">
+        <div class="welcome-content">
+            <!-- Vinyl Disc -->
+            <div class="vinyl-disc-container">
+                <div class="vinyl-disc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-grooves groove-2"></div>
+                    <div class="vinyl-grooves groove-3"></div>
+                    <div class="vinyl-label">
+                        <img src="https://i.pinimg.com/736x/b9/9f/a5/b99fa5e3c5a558f6a4c19ce4f518a5ff.jpg" alt="Padoro"
+                            class="vinyl-image">
+                    </div>
+                    <div class="vinyl-center-hole"></div>
+                </div>
+                <!-- Glow effect behind disc -->
+                <div class="vinyl-glow"></div>
+            </div>
+
+            <!-- Welcome Text -->
+            <h1 class="welcome-title">
+                <span class="welcome-line">Welcome to</span>
+                <span class="welcome-brand">Padoro</span>
+            </h1>
+            <p class="welcome-subtitle">Học tập thông minh với AI ✨</p>
+
+            <!-- Loading dots -->
+            <div class="welcome-loader">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <!-- Floating music notes -->
+        <div class="welcome-notes">
+            <span class="note note-1">♪</span>
+            <span class="note note-2">♫</span>
+            <span class="note note-3">♪</span>
+            <span class="note note-4">♬</span>
+            <span class="note note-5">♪</span>
+        </div>
+    </div>
+
     <!-- Visual Effects -->
     <canvas id="fallingEffect"></canvas>
 
@@ -339,8 +381,64 @@
     <div id="petContainer" class="pet-container">
         <button id="petToggle" class="pet-toggle" title="Ẩn/Hiện thú cưng">👁️</button>
         <div id="pet" class="pet">
-            <div class="pet-sprite" id="petSprite">🐱</div>
-            <div class="pet-name" id="petName">Mèo</div>
+            <!-- Pet Header: Level & Name -->
+            <div class="pet-header">
+                <span class="pet-level" id="petLevel">Lv.1</span>
+                <span class="pet-name" id="petName">Mèo</span>
+            </div>
+
+            <!-- Pet Sprite with mood bubble -->
+            <div class="pet-sprite-wrapper">
+                <div class="pet-mood-bubble" id="petMoodBubble"></div>
+                <div class="pet-sprite" id="petSprite">🐱</div>
+                <div class="pet-exp-bar">
+                    <div class="pet-exp-fill" id="petExpFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Status Bars -->
+            <div class="pet-stats">
+                <div class="pet-stat-row">
+                    <span class="pet-stat-icon">🍖</span>
+                    <div class="pet-stat-bar">
+                        <div class="pet-stat-fill hunger-fill" id="hungerFill" style="width: 80%"></div>
+                    </div>
+                    <span class="pet-stat-value" id="hungerValue">80</span>
+                </div>
+                <div class="pet-stat-row">
+                    <span class="pet-stat-icon">😊</span>
+                    <div class="pet-stat-bar">
+                        <div class="pet-stat-fill happy-fill" id="happyFill" style="width: 70%"></div>
+                    </div>
+                    <span class="pet-stat-value" id="happyValue">70</span>
+                </div>
+                <div class="pet-stat-row">
+                    <span class="pet-stat-icon">⚡</span>
+                    <div class="pet-stat-bar">
+                        <div class="pet-stat-fill energy-fill" id="energyFill" style="width: 90%"></div>
+                    </div>
+                    <span class="pet-stat-value" id="energyValue">90</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pet-actions">
+                <button class="pet-action-btn feed-btn" id="petFeedBtn" title="Cho ăn (-5 EXP)">
+                    🍖
+                    <span>Cho ăn</span>
+                </button>
+                <button class="pet-action-btn play-btn" id="petPlayBtn" title="Chơi đùa">
+                    🎾
+                    <span>Chơi</span>
+                </button>
+                <button class="pet-action-btn rest-btn" id="petRestBtn" title="Nghỉ ngơi">
+                    💤
+                    <span>Ngủ</span>
+                </button>
+            </div>
+
+            <!-- Pet Message -->
+            <div class="pet-message" id="petMessage"></div>
         </div>
     </div>
 

@@ -13,6 +13,9 @@ class App {
     }
 
     init() {
+        // Show welcome overlay then dismiss
+        this.initWelcomeScreen();
+
         // Initialize all modules
         this.initNavigation();
         this.initMusic();
@@ -33,6 +36,25 @@ class App {
                 window.location.href = 'index.html';
             }
         });
+    }
+
+    initWelcomeScreen() {
+        const overlay = document.getElementById('welcomeOverlay');
+        if (!overlay) return;
+
+        const dismissWelcome = () => {
+            overlay.classList.add('hide');
+            // Remove from DOM after animation
+            setTimeout(() => {
+                overlay.remove();
+            }, 900);
+        };
+
+        // Auto dismiss after 3.5 seconds
+        setTimeout(dismissWelcome, 3500);
+
+        // Click to skip
+        overlay.addEventListener('click', dismissWelcome);
     }
 
     initNavigation() {
