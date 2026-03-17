@@ -70,7 +70,8 @@ const Storage = {
             activePet: '🐱',
             schedules: [],
             history: [],
-            feedbacks: []
+            feedbacks: [],
+            tasks: [] // Individual tasks for Pomodoro sessions
         };
         
         users.push(newUser);
@@ -242,6 +243,42 @@ const Storage = {
         
         const timeSinceLastFeedback = Date.now() - new Date(lastFeedback.date).getTime();
         return timeSinceLastFeedback >= oneWeek;
+    },
+    
+    // Task Management
+    addTask(user, taskText) {
+        const task = {
+            id: Date.now().toString(),
+            text: taskText,
+            completed: false,
+            createdAt: new Date().toISOString()
+        };
+        
+        user.tasks.push(task);
+        this.updateUser(user.username, user);
+        return task;
+    },
+    
+    updateTask(user, taskId, updates) {
+        const taskIndex = user.tasks.findIndex(task => task.id === taskId);
+        if (taskIndex === -1) return false;
+        
+        user.tasks[taskIndex] = { ...user.tasks[taskIndex], ...updates };
+        this.updateUser(user.username, user);
+        return user.tasks[taskIndex];
+    },
+    
+    deleteTask(user, taskId) {
+        const taskIndex = user.tasks.findIndex(task => task.id === taskId);
+        if (taskIndex === -1) return false;
+        
+        user.tasks.splice(taskIndex, 1);
+        this.updateUser(user.username, user);
+        return true;
+    },
+    
+    getTasks(user) {
+        return user.tasks || [];
     }
 };
 

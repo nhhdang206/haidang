@@ -8,6 +8,7 @@
     <meta name="description" content="Ứng dụng học tập thông minh với AI">
     <link rel="stylesheet" href="public/css/main.css">
     <link rel="stylesheet" href="public/css/app.css">
+    <link rel="stylesheet" href="public/css/tasks.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <!-- HLS.js for HLS streaming support -->
@@ -283,6 +284,37 @@
                                 <span class="stat-desc">EXP hôm nay</span>
                             </div>
                         </div>
+
+                        <!-- Task Management -->
+                        <div class="task-management">
+                            <div class="task-header">
+                                <h3>📋 Nhiệm vụ học tập</h3>
+                                <div class="task-header-actions">
+                                    <button id="clearAllTasksBtn" class="btn btn-outline btn-small" title="Xóa tất cả nhiệm vụ">
+                                        🗑️
+                                    </button>
+                                    <button id="addTaskBtn" class="btn btn-primary btn-small">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 4v16m8-8H4" />
+                                        </svg>
+                                        <span>✏️</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="task-input-container" id="taskInputContainer" style="display: none;">
+                                <div class="task-input-group">
+                                    <input type="text" id="newTaskTime" placeholder="Thời gian (VD: 8:00-10:00)" maxlength="20">
+                                    <input type="text" id="newTaskSubject" placeholder="Môn học (VD: Toán - Đại số)" maxlength="80">
+                                    <button id="saveTaskBtn" class="btn btn-success btn-small">Lưu</button>
+                                    <button id="cancelTaskBtn" class="btn btn-outline btn-small">Hủy</button>
+                                </div>
+                            </div>
+
+                            <div class="task-list" id="taskList">
+                                <!-- Tasks will be dynamically added here -->
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -291,23 +323,72 @@
                     <div class="schedule-container">
                         <div class="schedule-header">
                             <h2>Lịch học thông minh</h2>
-                            <button id="aiScheduleBtn" class="btn btn-ai">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                                </svg>
-                                AI tạo lịch
-                            </button>
                         </div>
 
-                        <!-- AI Schedule Form -->
-                        <div id="aiScheduleForm" class="ai-form" style="display: none;">
-                            <h3>Yêu cầu của bạn:</h3>
-                            <textarea id="scheduleRequest"
-                                placeholder="Ví dụ: Tôi cần học 3 môn: Toán, Lý, Hóa. Sáng học tốt hơn chiều. Mỗi buổi học 2 tiếng..."></textarea>
-                            <button id="generateSchedule" class="btn btn-primary">Tạo lịch</button>
-                            <div id="scheduleLoading" class="loading" style="display: none;">
-                                <div class="loader"></div>
-                                <p>AI đang suy nghĩ...</p>
+                        <!-- ===== MANUAL SCHEDULE SECTION ===== -->
+                        <div class="manual-schedule-section">
+                            <div class="manual-schedule-header">
+                                <div class="manual-schedule-title-row">
+                                    <span class="section-icon">📝</span>
+                                    <h3>Tự tạo lịch học</h3>
+                                </div>
+                                <button type="button" id="manualScheduleToggle" class="btn btn-outline btn-sm">
+                                    <span class="toggle-icon">▼</span> Mở rộng
+                                </button>
+                            </div>
+                            <p class="manual-schedule-desc">Tự do tạo và chỉnh sửa lịch học theo ý bạn</p>
+
+                            <div id="manualScheduleForm" style="display: none;">
+                                <div class="manual-name-row">
+                                    <label for="manualScheduleName">Tên lịch học:</label>
+                                    <input type="text" id="manualScheduleName" placeholder="VD: Lịch ôn thi học kỳ 2" class="manual-name-input">
+                                </div>
+
+                                <div id="manualScheduleGrid" class="manual-schedule-grid"></div>
+
+                                <div id="manualScheduleMsg" class="manual-schedule-msg" style="display: none;"></div>
+
+                                <div class="manual-schedule-actions">
+                                    <button type="button" id="saveManualSchedule" class="btn btn-primary">
+                                        <span>💾</span> Lưu lịch học
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ===== SECTION DIVIDER ===== -->
+                        <div class="schedule-section-divider">
+                            <span class="divider-line"></span>
+                            <span class="divider-text">hoặc</span>
+                            <span class="divider-line"></span>
+                        </div>
+
+                        <!-- ===== AI SCHEDULE SECTION ===== -->
+                        <div class="ai-schedule-section">
+                            <div class="ai-schedule-header-row">
+                                <div class="manual-schedule-title-row">
+                                    <span class="section-icon">🤖</span>
+                                    <h3>AI tạo lịch học</h3>
+                                </div>
+                                <button id="aiScheduleBtn" class="btn btn-ai">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                                    </svg>
+                                    Bắt đầu
+                                </button>
+                            </div>
+                            <p class="manual-schedule-desc">Để AI tự động tạo lịch học dựa trên yêu cầu của bạn</p>
+
+                            <!-- AI Schedule Form -->
+                            <div id="aiScheduleForm" class="ai-form" style="display: none;">
+                                <h3>Yêu cầu của bạn:</h3>
+                                <textarea id="scheduleRequest"
+                                    placeholder="Ví dụ: Tôi cần học 3 môn: Toán, Lý, Hóa. Sáng học tốt hơn chiều. Mỗi buổi học 2 tiếng..."></textarea>
+                                <button id="generateSchedule" class="btn btn-primary">Tạo lịch</button>
+                                <div id="scheduleLoading" class="loading" style="display: none;">
+                                    <div class="loader"></div>
+                                    <p>AI đang suy nghĩ...</p>
+                                </div>
                             </div>
                         </div>
 
@@ -489,8 +570,10 @@
     <script src="public/js/storage.js"></script>
     <script src="public/js/effects.js"></script>
     <script src="public/js/timer.js"></script>
+    <script src="public/js/tasks.js"></script>
     <script src="public/js/ai.js"></script>
     <script src="public/js/gamification.js"></script>
+    <script src="public/js/manual-schedule.js"></script>
     <script src="public/js/app.js"></script>
 </body>
 

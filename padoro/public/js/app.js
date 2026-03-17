@@ -25,6 +25,7 @@ class App {
         window.gamification = new Gamification();
         window.timer = new PomodoroTimer();
         window.ai = new AIAssistant();
+        window.manualSchedule = new ManualSchedule();
 
         // Load saved schedules
         window.ai.loadSavedSchedules();
